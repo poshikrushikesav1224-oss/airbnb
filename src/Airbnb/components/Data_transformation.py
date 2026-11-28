@@ -38,8 +38,8 @@ class DataTransformation:
             property_type_cat = ['Apartment', 'House', 'Condominium', 'Townhouse', 'Loft', 'Other', 'Guesthouse', 'Bed & Breakfast', 'Bungalow', 'Villa', 'Dorm', 'Guest suite', 'Camper/RV', 'Timeshare', 'Cabin', 'In-law', 'Hostel', 'Boutique hotel', 'Boat', 'Serviced apartment', 'Tent', 'Castle', 'Vacation home', 'Yurt', 'Hut', 'Treehouse', 'Chalet', 'Earth House', 'Tipi', 'Train', 'Cave', 'Casa particular', 'Parking Space', 'Lighthouse', 'Island']
             room_type_cat = ['Entire home/apt', 'Private room', 'Shared room']
             bed_type_cat = ['Real Bed', 'Futon', 'Pull-out Sofa', 'Airbed', 'Couch']
-            cancellation_policy_cat = ['strict', 'moderate', 'flexible', 'super_strict_30', 'super_strict_60'],
-            cleaning_fee_cat = ['True', 'False']
+            cancellation_policy_cat = ['strict', 'moderate', 'flexible', 'super_strict_30', 'super_strict_60']
+            cleaning_fee_cat = [False, True]
             city_cat = ['NYC', 'SF', 'DC', 'LA', 'Chicago', 'Boston']
             host_has_profile_pic_cat = ['t', 'f']
             host_identity_verified_cat = ['t', 'f']
@@ -99,11 +99,11 @@ class DataTransformation:
             test_df['amenities'] = [len(str(amenity).split(',')) for amenity in test_df['amenities']]
 
 
-            input_feature_train_df = train_df.drop(columns=drop_columns,axis=1)
+            input_feature_train_df = train_df.drop(columns=drop_columns)
             target_feature_train_df=train_df[target_column_name]
             
             
-            input_feature_test_df=test_df.drop(columns=drop_columns,axis=1)
+            input_feature_test_df=test_df.drop(columns=drop_columns)
             target_feature_test_df=test_df[target_column_name]
 
 

@@ -91,7 +91,13 @@ class CustomData:
                 'beds': [self.beds]
             }
             df = pd.DataFrame(custom_data_input_dict)
-            df = np.reshape(df, (19,))
+            numeric_columns = [
+                'amenities', 'accommodates', 'bathrooms', 'cleaning_fee',
+                'latitude', 'longitude', 'host_response_rate', 'number_of_reviews',
+                'review_scores_rating', 'bedrooms', 'beds'
+            ]
+            df[numeric_columns] = df[numeric_columns].apply(pd.to_numeric, errors='raise')
+            df['cleaning_fee'] = df['cleaning_fee'].astype(bool)
             logging.info('Dataframe Gathered')
             return df
         except Exception as e:
